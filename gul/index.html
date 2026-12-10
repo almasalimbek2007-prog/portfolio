@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Қызғалдақ — гүл дүкені, Алматы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fbfaf7;--ink:#1b1a17;--grey:#6d6a63;--rule:#1b1a17;--red:#d7261e;--leaf:#2f6b3a;--sun:#f2b705}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:17px/1.55 'PT Sans',Arial,sans-serif;overflow-x:hidden}
+a{color:inherit}
+.serif{font-family:'PT Serif',Georgia,serif}
+.wrap{width:min(1120px,92%);margin:0 auto}
+.demo{border-bottom:1px solid var(--ink);font-size:13px;padding:6px 0;text-align:center}
+.demo a{color:var(--red)}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 0 14px;border-bottom:3px double var(--rule);font-size:14px;flex-wrap:wrap}
+.top .name{font-family:'PT Serif',serif;font-weight:700;font-size:30px;letter-spacing:-.5px}
+.top .name span{color:var(--red)}
+.top nav{display:flex;gap:22px}
+.top nav a{text-decoration:none;border-bottom:1px solid transparent}
+.top nav a:hover{border-color:var(--ink)}
+
+.lead{display:grid;grid-template-columns:7fr 5fr;gap:48px;padding:46px 0 40px;border-bottom:1px solid var(--rule)}
+.kicker{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--red);font-weight:700;margin-bottom:14px}
+h1{font-family:'PT Serif',serif;font-size:clamp(40px,6.2vw,78px);line-height:1;font-weight:700;letter-spacing:-1.5px;margin-bottom:22px}
+h1 i{font-weight:400;color:var(--red)}
+.lead p{font-size:19px;max-width:560px;margin-bottom:26px}
+.under{position:relative;white-space:nowrap}
+.under svg{position:absolute;left:0;bottom:-8px;width:100%;height:12px}
+.cta{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:700;padding:14px 22px;border:0;cursor:pointer;font:700 16px 'PT Sans',sans-serif}
+.cta:hover{background:var(--red)}
+.note{font-size:14px;color:var(--grey);margin-top:14px}
+.art{border-left:1px solid var(--rule);padding-left:40px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.art svg{width:100%;max-width:380px;height:auto}
+.caption{font-size:13px;color:var(--grey);font-style:italic;font-family:'PT Serif',serif}
+
+.strip{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--rule)}
+.strip div{padding:20px 22px 22px 0}
+.strip div+div{border-left:1px solid var(--rule);padding-left:22px}
+.strip b{font-family:'PT Serif',serif;font-size:22px;display:block}
+.strip span{font-size:15px;color:var(--grey)}
+
+section{padding:56px 0;border-bottom:1px solid var(--rule)}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-bottom:28px;flex-wrap:wrap}
+h2{font-family:'PT Serif',serif;font-size:clamp(30px,4vw,44px);letter-spacing:-.5px}
+.head p{color:var(--grey);font-size:15px;max-width:380px}
+.cat{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--rule)}
+.b{padding:20px 18px 22px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:8px;position:relative}
+.b:nth-child(4n){border-right:0}
+.b .no{font-family:'PT Serif',serif;font-style:italic;color:var(--grey);font-size:14px}
+.b svg{width:100%;height:170px}
+.b h3{font-family:'PT Serif',serif;font-size:21px;line-height:1.15}
+.b p{font-size:14px;color:var(--grey);flex:1}
+.b .row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.b .price{font-weight:700;font-size:18px}
+.b button{background:none;border:1.5px solid var(--ink);font:700 14px 'PT Sans',sans-serif;padding:7px 12px;cursor:pointer}
+.b button:hover,.b.on button{background:var(--ink);color:var(--paper)}
+.b.on{background:#fff6dc}
+.sticker{position:absolute;top:16px;right:14px;background:var(--sun);font-weight:700;font-size:12px;padding:3px 8px;transform:rotate(4deg)}
+
+.order{display:grid;grid-template-columns:5fr 7fr;gap:48px}
+.order .side p{color:var(--grey);margin-bottom:12px}
+.order .side ol{padding-left:20px;margin-top:16px}
+.order .side li{margin-bottom:8px}
+form{display:grid;gap:18px}
+.field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.field input,.field textarea,.field select{width:100%;font:16px 'PT Sans',sans-serif;padding:11px 12px;border:1.5px solid var(--ink);background:#fff;border-radius:0}
+.field input:focus,.field textarea:focus,.field select:focus{outline:2px solid var(--red);outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.chosen{font-family:'PT Serif',serif;font-size:20px;padding:14px 16px;border:1.5px dashed var(--ink);background:#fff}
+.chosen small{display:block;font-family:'PT Sans',sans-serif;font-size:13px;color:var(--grey)}
+.msg{color:var(--red);font-size:14px;min-height:20px}
+.quote{display:grid;grid-template-columns:1fr 2fr;gap:40px;align-items:start}
+.quote blockquote{font-family:'PT Serif',serif;font-size:clamp(22px,2.6vw,30px);line-height:1.35;font-style:italic}
+.quote cite{display:block;margin-top:14px;font-size:14px;font-style:normal;color:var(--grey);font-family:'PT Sans',sans-serif}
+footer{display:flex;justify-content:space-between;gap:20px;padding:26px 0 40px;font-size:14px;color:var(--grey);flex-wrap:wrap}
+@media(max-width:900px){.lead,.order,.quote{grid-template-columns:1fr}.art{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:24px}.cat{grid-template-columns:1fr 1fr}.b:nth-child(4n){border-right:1px solid var(--rule)}.b:nth-child(2n){border-right:0}}
+@media(max-width:560px){.top nav{display:none}.strip{grid-template-columns:1fr}.strip div+div{border-left:0;border-top:1px solid var(--rule);padding-left:0}.b svg{height:120px}.b h3{font-size:18px}.b{padding:14px 10px}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="demo">Бұл — демо-сайт. Жасаған: <a href="../">Almas.Web</a></div>
+<div class="wrap">
+  <div class="top">
+    <div class="name">Қызғалдақ<span>.</span></div>
+    <nav><a href="#cat">Букеттер</a><a href="#order">Тапсырыс</a><a href="#about">Біз туралы</a></nav>
+    <div id="today">Алматы</div>
+  </div>
+
+  <div class="lead">
+    <div>
+      <div class="kicker">Гүл дүкені · Алматы, Көк-Төбе маңы</div>
+      <h1>Гүлді таңертең аламыз, <i>кешке</i> жеткіземіз</h1>
+      <p>Букеттерді алдын ала жинап қоймаймыз. Тапсырыс келгенде ғана жасаймыз, сондықтан гүл үйіңізге <span class="under">жаңа күйінде<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8c40-6 80-6 120-2s56 2 76-2" fill="none" stroke="#d7261e" stroke-width="3" stroke-linecap="round"/></svg></span> жетеді.</p>
+      <a class="cta" href="#cat">Букет таңдау</a>
+      <p class="note">Тапсырыс 18:00-ге дейін қабылданады — сол күні жеткіземіз.</p>
+    </div>
+    <div class="art">
+      <svg viewBox="0 0 300 300" aria-hidden="true">
+        <g stroke="#2f6b3a" stroke-width="5" stroke-linecap="round" fill="none">
+          <path d="M150 290C150 220 140 170 120 120"/><path d="M150 290C152 210 160 160 182 112"/><path d="M150 290c0-80 0-120 2-160"/>
+          <path d="M150 250c-30-10-50-40-56-70 26 10 46 34 56 70z" fill="#2f6b3a"/><path d="M152 240c26-14 40-40 42-66-22 12-38 36-42 66z" fill="#3f8a4c"/>
+        </g>
+        <g><path d="M96 124c-14-30-4-62 22-70 4 20 0 34-4 44 8-14 18-26 34-28-2 30-18 52-52 54z" fill="#d7261e"/>
+        <path d="M118 54c4 20 0 34-4 44" stroke="#9e1a14" stroke-width="3" fill="none"/></g>
+        <g><path d="M164 110c-10-32 4-62 30-66 2 20-4 34-8 44 10-12 22-22 38-22-6 30-24 48-60 44z" fill="#f2b705"/></g>
+        <g><path d="M134 132c-12-34 2-66 20-74 10 16 10 32 6 46 6-12 14-22 26-24 0 30-20 52-52 52z" fill="#fff" stroke="#1b1a17" stroke-width="2.5"/></g>
+      </svg>
+      <div class="caption">Сурет: апталық «Алматы көктемі» букеті.</div>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div><b>2 сағатта</b><span>Алматы ішінде жеткізу, 1 500 ₸</span></div>
+    <div><b>Kaspi арқылы</b><span>Төлем жеткізгенге дейін не кейін</span></div>
+    <div><b>Тегін открытка</b><span>Сөздерін өзіңіз жазасыз</span></div>
+  </div>
+
+  <section id="cat">
+    <div class="head"><h2>Бүгінгі букеттер</h2><p>Тізім күн сайын өзгереді: базарда не жақсы болса, соны аламыз. Біреуін таңдаңыз.</p></div>
+    <div class="cat" id="cat-grid"></div>
+  </section>
+
+  <section id="order">
+    <div class="order">
+      <div class="side">
+        <h2>Тапсырыс</h2>
+        <p>Форманы толтырыңыз — тапсырыс WhatsApp-қа хабарлама болып келеді. 10 минут ішінде жауап береміз.</p>
+        <ol><li>Букетті таңдайсыз</li><li>Мекенжай мен уақытты жазасыз</li><li>Біз фотосын жібереміз, сосын жеткіземіз</li></ol>
+      </div>
+      <form id="f" novalidate>
+        <div class="chosen" id="chosen"><small>Таңдалған букет</small>Әлі таңдалмаған — жоғарыдан біреуін басыңыз</div>
+        <div class="two">
+          <div class="field"><label for="who">Кімге</label><input id="who" placeholder="Мысалы: анама"></div>
+          <div class="field"><label for="when">Қашан</label><select id="when"><option>Бүгін, 2 сағат ішінде</option><option>Бүгін кешке</option><option>Ертең таңертең</option><option>Ертең кешке</option></select></div>
+        </div>
+        <div class="field"><label for="addr">Мекенжай</label><input id="addr" placeholder="Көше, үй, пәтер" autocomplete="street-address"></div>
+        <div class="field"><label for="card">Открыткадағы сөздер</label><textarea id="card" rows="3" placeholder="Мысалы: Туған күніңмен, апа!"></textarea></div>
+        <p class="msg" id="msg"></p>
+        <button class="cta" type="submit">WhatsApp арқылы жіберу</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="quote">
+      <h2>Біз туралы</h2>
+      <blockquote>«Букетті алдын ала жинап, тоңазытқышта сақтамаймыз. Әр тапсырысты сол сәтте жасаймыз — гүл бір апта тұрса, бізге де қуаныш.»<cite>— Дүкен иесі (демо мәтін)</cite></blockquote>
+    </div>
+  </section>
+
+  <footer><span>© 2026 Қызғалдақ · Алматы</span><span>Демо-сайт, <a href="../">Almas.Web</a> жасаған</span></footer>
+</div>
+
+<script>
+{
+const PHONE='77712384507';
+const C={r:'#d7261e',y:'#f2b705',w:'#fff',p:'#e86a8a',v:'#7b5ea7'};
+const B=[
+ ['Алматы көктемі','Қызыл және сары қызғалдақ, 15 дана',14900,['r','y','r','y','r'],'Хит'],
+ ['Ақ таң','Ақ қызғалдақ пен эвкалипт',16500,['w','w','w','w','w'],''],
+ ['Анама','Қызғылт раушан, 11 дана',19900,['p','p','p','p','p'],''],
+ ['Шағын қуаныш','Кішкентай аралас букет',8900,['y','p','w'],'Арзан'],
+ ['Сирень кеші','Күлгін және ақ гүлдер',18500,['v','w','v','w','v'],''],
+ ['Мерейтой','Үлкен қызыл букет, 25 дана',32000,['r','r','r','r','r','r','r'],''],
+ ['Түстер','Әр түсті қызғалдақ, 21 дана',21500,['r','y','p','v','w','r','y'],'Жаңа'],
+ ['Жай ғана','Бір қызыл раушан, қағазға оралған',2500,['r'],'']
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toLocaleString('ru-RU').replace(/,/g,' ')+' ₸';
+function bouquet(cols,seed){
+  const n=cols.length;let stems='',heads='';
+  cols.forEach((c,i)=>{
+    const t=n===1?0:(i/(n-1))-.5;const x=100+t*90+((seed*7+i*13)%9-4);const y=48+Math.abs(t)*34+((seed+i*5)%7);
+    stems+=`<path d="M100 165Q${100+t*20} 120 ${x} ${y+18}" stroke="#2f6b3a" stroke-width="3" fill="none"/>`;
+    heads+=`<path d="M${x-13} ${y+16}c-6-14 0-28 10-32 3 8 2 14 0 18 4-8 10-14 16-14-1 18-12 28-26 28z" fill="${C[c]}" stroke="${c==='w'?'#1b1a17':'none'}" stroke-width="1.5"/>`;
+  });
+  return `<svg viewBox="0 0 200 190" aria-hidden="true">${stems}<path d="M70 120l30 60 30-60z" fill="#e9dfcc" stroke="#1b1a17" stroke-width="1.5"/>${heads}</svg>`;
+}
+let pick=null;
+function render(){
+  $('cat-grid').innerHTML=B.map(([n,d,p,cols,st],i)=>`<div class="b ${pick===i?'on':''}">${st?`<span class="sticker">${esc(st)}</span>`:''}<span class="no">№ ${i+1}</span>${bouquet(cols,i)}<h3>${esc(n)}</h3><p>${esc(d)}</p><div class="row"><span class="price">${fmt(p)}</span><button data-i="${i}">${pick===i?'Таңдалды':'Таңдау'}</button></div></div>`).join('');
+  $('chosen').innerHTML=pick==null?'<small>Таңдалған букет</small>Әлі таңдалмаған — жоғарыдан біреуін басыңыз':`<small>Таңдалған букет</small>№ ${pick+1} «${esc(B[pick][0])}» — ${fmt(B[pick][2])}`;
+}
+$('cat-grid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick=+b.dataset.i;render();$('msg').textContent='';document.getElementById('order').scrollIntoView({behavior:'smooth'});});
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const a=$('addr').value.trim();
+  if(pick==null){$('msg').textContent='Алдымен букет таңдаңыз.';return;}
+  if(!a){$('msg').textContent='Мекенжайды жазыңыз.';return;}
+  const text=`Сәлеметсіз бе! Қызғалдақ-қа тапсырыс (демо):\nБукет: №${pick+1} ${B[pick][0]} (${fmt(B[pick][2])})\nКімге: ${$('who').value.trim()||'—'}\nҚашан: ${$('when').value}\nМекенжай: ${a}\nОткрытка: ${$('card').value.trim()||'—'}`;
+  window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(text),'_blank','noopener');
+});
+const d=new Date();const M=['қаңтар','ақпан','наурыз','сәуір','мамыр','маусым','шілде','тамыз','қыркүйек','қазан','қараша','желтоқсан'];
+$('today').textContent=`Алматы · ${d.getDate()} ${M[d.getMonth()]}`;
+render();
+}
+</script>
+</body>
+</html>
