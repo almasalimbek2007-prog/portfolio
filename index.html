@@ -115,6 +115,14 @@ h2{font-size:clamp(30px,4vw,44px);font-weight:900;line-height:1.15;letter-spacin
 .tags span{font-size:12px;font-weight:700;color:#c9cde0;border:1px solid var(--line);padding:5px 11px;border-radius:20px}
 .soon{display:inline-block;font-size:13px;font-weight:700;color:var(--gold);border:1px dashed rgba(255,209,102,.4);padding:10px 16px;border-radius:11px}
 
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:50px;align-items:start}
+.about-txt p{color:#c9cde0;font-size:16px;margin-bottom:14px;max-width:620px}
+.about-txt h2{margin-bottom:20px}
+.about-facts{display:grid;gap:14px}
+.about-facts div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px}
+.about-facts b{display:block;font-size:26px;font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.about-facts span{color:var(--muted);font-size:14px}
+@media(max-width:980px){.about{grid-template-columns:1fr}}
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
 .step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px 24px}
@@ -174,8 +182,9 @@ footer{padding:36px 0 46px;text-align:center;color:#5d6377;font-size:13px}
   <div class="wrap nav-in">
     <a href="#top" class="logo">ALMAS<span>.</span>WEB</a>
     <div class="nav-links">
-      <a href="#services" data-i="n1">Қызметтер</a>
       <a href="#work" data-i="n2">Жұмыстар</a>
+      <a href="#about" data-i="n6">Мен туралы</a>
+      <a href="#services" data-i="n1">Бағалар</a>
       <a href="#process" data-i="n3">Қалай жұмыс істеймін</a>
       <a href="#faq" data-i="n4">Сұрақтар</a>
     </div>
@@ -222,58 +231,7 @@ footer{padding:36px 0 46px;text-align:center;color:#5d6377;font-size:13px}
   </div>
 </header>
 
-<section id="services">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="eyebrow" data-i="sv0">Қызметтер мен бағалар</div>
-      <h2 data-i="sv1">Бизнесіңізге қажет сайтты таңдаңыз</h2>
-      <p data-i="sv2">Барлық сайт телефонға бейімделеді, домен мен хостинг бірінші жылға бағаға кіреді.</p>
-    </div>
-    <div class="cards">
-      <div class="card reveal">
-        <div class="ic" style="background:rgba(46,242,196,.12);color:var(--mint)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg></div>
-        <h3 data-i="p1t">Визитка-лендинг</h3>
-        <div class="price">10 000 ₸ <small data-i="from">бастап</small></div>
-        <div class="term" data-i="p1d">3–5 күн</div>
-        <ul>
-          <li data-i="p1a">Бір беттік сайт</li>
-          <li data-i="p1b">WhatsApp / Telegram батырмалары</li>
-          <li data-i="p1c">2GIS картасы мен байланыс</li>
-          <li data-i="p1e">Телефонға толық бейімдеу</li>
-        </ul>
-        <a class="btn btn-ghost wa-link" href="#" target="_blank" rel="noopener" data-msg="Лендинг" data-i="ord">Тапсырыс беру</a>
-      </div>
-      <div class="card pop reveal">
-        <span class="pop-tag" data-i="popt">ТАНЫМАЛ</span>
-        <div class="ic" style="background:rgba(139,92,246,.15);color:#a78bfa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
-        <h3 data-i="p2t">Премиум сайт</h3>
-        <div class="price">20 000 ₸ <small data-i="from">бастап</small></div>
-        <div class="term" data-i="p2d">5–7 күн</div>
-        <ul>
-          <li data-i="p2a">Нөлден таза кодпен жазылады</li>
-          <li data-i="p2b">Ерекше дизайн мен анимация</li>
-          <li data-i="p2c">Онлайн-жазылу немесе өтінім формасы</li>
-          <li data-i="p2e">Өте жылдам жүктеледі</li>
-        </ul>
-        <a class="btn btn-main wa-link" href="#" target="_blank" rel="noopener" data-msg="Премиум сайт" data-i="ord">Тапсырыс беру</a>
-      </div>
-      <div class="card reveal">
-        <div class="ic" style="background:rgba(244,114,182,.13);color:var(--pink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h11.2L21 8H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg></div>
-        <h3 data-i="p3t">Интернет-дүкен</h3>
-        <div class="price">30 000 ₸ <small data-i="from">бастап</small></div>
-        <div class="term" data-i="p3d">7–12 күн</div>
-        <ul>
-          <li data-i="p3a">Тауар каталогы мен себет</li>
-          <li data-i="p3b">Kaspi Pay немесе WhatsApp-қа тапсырыс</li>
-          <li data-i="p3c">Көп беттік толық дүкен</li>
-          <li data-i="p3e">Тауарды өзіңіз қосатын админка</li>
-        </ul>
-        <a class="btn btn-ghost wa-link" href="#" target="_blank" rel="noopener" data-msg="Интернет-дүкен" data-i="ord">Тапсырыс беру</a>
-      </div>
-    </div>
-    <p class="note" data-i="sv3">Екінші жылдан бастап — жылдық қолдау: домен, хостинг және ұсақ өзгерістер.</p>
-  </div>
-</section>
+
 
 <section id="work" style="background:var(--bg2)">
   <div class="wrap">
@@ -341,6 +299,76 @@ footer{padding:36px 0 46px;text-align:center;color:#5d6377;font-size:13px}
   </div>
 </section>
 
+<section id="about">
+  <div class="wrap about">
+    <div class="about-txt reveal">
+      <div class="eyebrow" data-i="ab0">Мен туралы</div>
+      <h2 data-i="ab1">Сәлем, мен Алмаспын</h2>
+      <p data-i="ab2">Нархоз университетінде «Цифрлық менеджмент және дизайн» мамандығында оқимын. Веб-әзірлеумен бір жылдан бері айналысамын: HTML, CSS, JavaScript, Next.js және AI құралдарымен жұмыс істеймін.</p>
+      <p data-i="ab3">Ашығын айтайын: әзірге тапсырыспен сатылған сайтым жоқ. Жоғарыдағы жобалар — өзім жасаған жұмыстар мен демо-сайттар. Сондықтан алғашқы клиенттерге демоны тегін жасаймын: ұнаса ғана төлейсіз.</p>
+      <p data-i="ab4">Менің мақсатым — портфолиодағы алғашқы нақты жобаңыз сіздің бизнесіңіз болсын және ол шынымен клиент әкелсін.</p>
+    </div>
+    <div class="about-facts reveal">
+      <div><b data-i="af1">1 жыл</b><span data-i="af1s">веб-әзірлеудегі тәжірибе</span></div>
+      <div><b data-i="af2">6 жоба</b><span data-i="af2s">портфолиода, бәрін ашып көруге болады</span></div>
+      <div><b data-i="af3">Нархоз</b><span data-i="af3s">Цифрлық менеджмент және дизайн</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow" data-i="sv0">Қызметтер мен бағалар</div>
+      <h2 data-i="sv1">Бизнесіңізге қажет сайтты таңдаңыз</h2>
+      <p data-i="sv2">Барлық сайт телефонға бейімделеді, домен мен хостинг бірінші жылға бағаға кіреді.</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal">
+        <div class="ic" style="background:rgba(46,242,196,.12);color:var(--mint)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg></div>
+        <h3 data-i="p1t">Визитка-лендинг</h3>
+        <div class="price">10 000 ₸ <small data-i="from">бастап</small></div>
+        <div class="term" data-i="p1d">3–5 күн</div>
+        <ul>
+          <li data-i="p1a">Бір беттік сайт</li>
+          <li data-i="p1b">WhatsApp / Telegram батырмалары</li>
+          <li data-i="p1c">2GIS картасы мен байланыс</li>
+          <li data-i="p1e">Телефонға толық бейімдеу</li>
+        </ul>
+        <a class="btn btn-ghost wa-link" href="#" target="_blank" rel="noopener" data-msg="Лендинг" data-i="ord">Тапсырыс беру</a>
+      </div>
+      <div class="card pop reveal">
+        <span class="pop-tag" data-i="popt">ТАНЫМАЛ</span>
+        <div class="ic" style="background:rgba(139,92,246,.15);color:#a78bfa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
+        <h3 data-i="p2t">Премиум сайт</h3>
+        <div class="price">20 000 ₸ <small data-i="from">бастап</small></div>
+        <div class="term" data-i="p2d">5–7 күн</div>
+        <ul>
+          <li data-i="p2a">Нөлден таза кодпен жазылады</li>
+          <li data-i="p2b">Ерекше дизайн мен анимация</li>
+          <li data-i="p2c">Онлайн-жазылу немесе өтінім формасы</li>
+          <li data-i="p2e">Өте жылдам жүктеледі</li>
+        </ul>
+        <a class="btn btn-main wa-link" href="#" target="_blank" rel="noopener" data-msg="Премиум сайт" data-i="ord">Тапсырыс беру</a>
+      </div>
+      <div class="card reveal">
+        <div class="ic" style="background:rgba(244,114,182,.13);color:var(--pink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h11.2L21 8H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg></div>
+        <h3 data-i="p3t">Интернет-дүкен</h3>
+        <div class="price">30 000 ₸ <small data-i="from">бастап</small></div>
+        <div class="term" data-i="p3d">7–12 күн</div>
+        <ul>
+          <li data-i="p3a">Тауар каталогы мен себет</li>
+          <li data-i="p3b">Kaspi Pay немесе WhatsApp-қа тапсырыс</li>
+          <li data-i="p3c">Көп беттік толық дүкен</li>
+          <li data-i="p3e">Тауарды өзіңіз қосатын админка</li>
+        </ul>
+        <a class="btn btn-ghost wa-link" href="#" target="_blank" rel="noopener" data-msg="Интернет-дүкен" data-i="ord">Тапсырыс беру</a>
+      </div>
+    </div>
+    <p class="note" data-i="sv3">Екінші жылдан бастап — жылдық қолдау: домен, хостинг және ұсақ өзгерістер.</p>
+  </div>
+</section>
+
 <section id="process">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -396,7 +424,7 @@ footer{padding:36px 0 46px;text-align:center;color:#5d6377;font-size:13px}
 const PHONE = '77712384507';
 const T = {
   ru: {
-    n1:'Услуги',n2:'Работы',n3:'Как я работаю',n4:'Вопросы',n5:'Связаться',
+    n1:'Цены',n6:'Обо мне',n2:'Работы',n3:'Как я работаю',n4:'Вопросы',n5:'Связаться',
     h0:'Принимаю новые заказы',h1:'Сайт для вашего бизнеса —',h2:'за 3 дня',
     h3:'Я Алмас, веб-разработчик из Алматы. Делаю современные сайты, которые приводят клиентов: онлайн-запись, оплата Kaspi, заказы в WhatsApp.',
     h4:'Бесплатная консультация',h5:'Смотреть работы',s1:'дней до запуска',s2:'адаптация под телефон',s3:'принимает заказы',
@@ -419,6 +447,7 @@ const T = {
     q2:'Как проходит оплата?',a2:'После одобрения демо — 50% предоплата, остальное при запуске сайта. Удобно через Kaspi.',
     q3:'Можно ли потом менять тексты или цены?',a3:'Да. Мелкие правки вношу быстро, а в магазине товары вы добавляете сами через админку.',
     q4:'Сайт будет хорошо смотреться на телефоне?',a4:'Да. Большинство клиентов заходят с телефона, поэтому каждый сайт я делаю в первую очередь под мобильные.',
+    ab0:'Обо мне',ab1:'Привет, я Алмас',ab2:'Учусь в университете Нархоз по специальности «Цифровой менеджмент и дизайн». Веб-разработкой занимаюсь уже год: HTML, CSS, JavaScript, Next.js и AI-инструменты.',ab3:'Скажу честно: проданных на заказ сайтов у меня пока нет. Проекты выше — мои собственные работы и демо-сайты. Поэтому первым клиентам делаю демо бесплатно: платите, только если понравится.',ab4:'Моя цель — чтобы первым реальным проектом в портфолио стал ваш бизнес и чтобы сайт действительно приводил клиентов.',af1:'1 год',af1s:'опыта в веб-разработке',af2:'6 проектов',af2s:'в портфолио, все можно открыть',af3:'Нархоз',af3s:'Цифровой менеджмент и дизайн',
     gut:'ЦВЕТОЧНЫЙ · ДЕМО',guh:'Қызғалдақ — цветочный магазин',gup:'Авторский дизайн в газетном стиле: каталог букетов дня, текст открытки и заказ доставки.',gug1:'Каталог',gug2:'Заказ доставки',
     qat:'КОФЕЙНЯ · ДЕМО',qah:'QAHUA — кофейня',qap:'Выбор из меню, корзина и отправка заказа в WhatsApp одной кнопкой. Оплата Kaspi.',qag1:'Корзина',qag2:'Заказ в WhatsApp',bat:'БАРБЕРШОП · ДЕМО',bah:'BATYR — барбершоп',bap:'Онлайн-запись за 30 секунд: услуга, мастер, дата и время. Занятые слоты видны сразу.',bag1:'Онлайн-запись',bag2:'Свободные слоты',det:'СТОМАТОЛОГИЯ · ДЕМО',deh:'Aq Tis — стоматология',dep:'Калькулятор стоимости лечения для клиента, врачи и форма записи на приём.',deg1:'Калькулятор цены',deg2:'Форма записи',
     ct1:'Давайте запустим',ct2:'ваш сайт сегодня',ct3:'Напишите — быстро отвечу, консультация бесплатно.',ft:'Алматы, Казахстан'
