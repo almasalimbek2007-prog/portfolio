@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Онлайн курс платформасы — демо</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1630;--surf:#13244a;--surf2:#1b3166;--ink:#eaf0ff;--mute:#9fb0d6;--acc:#3d7bff;--acc2:#7cf0c5;--line:#2a4180;--onacc:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eef3ff;--surf:#fff;--surf2:#e3ebff;--ink:#0d1a3a;--mute:#51618a;--acc:#1f5eff;--acc2:#0a8a64;--line:#c9d6f5;color-scheme:light}}
+:root[data-theme="light"]{--bg:#eef3ff;--surf:#fff;--surf2:#e3ebff;--ink:#0d1a3a;--mute:#51618a;--acc:#1f5eff;--acc2:#0a8a64;--line:#c9d6f5;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Manrope,system-ui,sans-serif;min-height:100vh}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.demo{background:var(--acc2);color:#04231a;text-align:center;font-weight:600;font-size:13px;padding:6px 12px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 18px}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.01em}
+.logo i{font-style:normal;color:var(--acc)}
+nav{display:flex;gap:4px;background:var(--surf);padding:4px;border-radius:12px;border:1px solid var(--line)}
+nav button{border:0;background:none;padding:8px 14px;border-radius:9px;color:var(--mute);font-weight:600}
+nav button[aria-current="true"]{background:var(--acc);color:var(--onacc)}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.1;margin:0 0 10px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:22px;margin:0 0 12px;font-weight:800}
+p{margin:0 0 12px;color:var(--mute)}
+.login{display:grid;gap:28px;padding-top:28px}
+@media(min-width:760px){.login{grid-template-columns:1.1fr 1fr;align-items:center;padding-top:60px}}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card.in{display:grid;gap:12px}
+label{font-weight:600;font-size:14px;display:grid;gap:6px}
+input{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px}
+.btn{background:var(--acc);color:var(--onacc);border:0;border-radius:12px;padding:13px 18px;font-weight:800}
+.btn.ghost{background:var(--surf2);color:var(--ink)}
+.btn.ok{background:var(--acc2);color:#04231a}
+.feat{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.feat span{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:13px;color:var(--mute)}
+.grid{display:grid;gap:14px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+.course{padding:0;overflow:hidden;text-align:left;width:100%;color:var(--ink)}
+.cover{height:110px;display:flex;align-items:flex-end;padding:12px;font-weight:800;font-size:34px;letter-spacing:-.03em;color:#fff}
+.cbody{padding:14px 16px 16px}
+.cbody b{display:block;font-size:17px}
+.bar{height:8px;background:var(--surf2);border-radius:9px;overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;background:var(--acc2);border-radius:9px;transition:width .4s}
+small{color:var(--mute)}
+.lesson{display:grid;gap:16px}
+@media(min-width:800px){.lesson{grid-template-columns:1.6fr 1fr}}
+.player{position:relative;aspect-ratio:16/9;border-radius:16px;background:linear-gradient(135deg,#10285c,#050c1e);overflow:hidden;display:grid;place-items:center;border:1px solid var(--line)}
+.play{width:68px;height:68px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:26px}
+.wm{position:absolute;font-size:12px;color:rgba(255,255,255,.35);font-weight:600;pointer-events:none;animation:drift 14s linear infinite}
+@keyframes drift{0%{left:4%;top:8%}25%{left:62%;top:20%}50%{left:30%;top:78%}75%{left:70%;top:66%}100%{left:4%;top:8%}}
+.pbar{position:absolute;left:0;bottom:0;height:5px;background:var(--acc2);width:0}
+.playing .pbar{animation:run 30s linear forwards}
+@keyframes run{to{width:100%}}
+@media(prefers-reduced-motion:reduce){.wm{animation:none;left:6%;top:8%}.playing .pbar{animation:none;width:40%}}
+.list{display:grid;gap:8px}
+.item{display:flex;gap:10px;align-items:center;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:11px 12px;text-align:left;width:100%}
+.item[aria-current="true"]{border-color:var(--acc);background:var(--surf2)}
+.dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;flex:none}
+.done .dot{background:var(--acc2);border-color:var(--acc2);color:#04231a}
+.q{display:grid;gap:8px;margin-top:10px}
+.q button{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:left}
+.q .good{border-color:var(--acc2);background:var(--surf2)}
+.q .bad{border-color:#ff6b6b}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stats .card{padding:14px}.stats b{font-size:26px;display:block}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.row input{flex:1;min-width:140px}
+.cta{margin-top:28px;text-align:center}
+.back{background:none;border:0;color:var(--acc);font-weight:600;padding:0 0 12px}
+</style>
+</head>
+<body>
+<div class="demo">Демо нұсқа: бәрін басып көруге болады</div>
+<div class="wrap" id="app"></div>
+<script>
+var colors=['#2f5bff','#0f9b7a','#c2438f'];
+var state={user:null,view:'login',cid:0,lid:0,playing:false,quiz:null,
+courses:[
+{t:'Нөлден бастап SMM',tc:'1-курс',l:[['Кіріспе','Курстың жоспары мен нәтижесі'],['Профильді рәсімдеу','Аватар, био, жарқын сілтеме'],['Контент жоспары','Айға жоспар құру'],['Reels түсіру','Телефонмен монтаж'],['Сатылым','Хабарламадан сатуға дейін']]},
+{t:'Ағылшын тілі: A2',tc:'2-курс',l:[['Сәлемдесу','Негізгі сөздер'],['Күнделікті сөйлеу','Қарапайым диалогтар'],['Етістіктер','Present Simple'],['Тыңдау','Аудио тапсырмалар']]},
+{t:'Математика ҰБТ',tc:'3-курс',l:[['Теңдеулер','Сызықтық теңдеулер'],['Функциялар','График салу'],['Геометрия','Үшбұрыштар'],['Есептер','Нұсқа талдау'],['Сынақ','Толық сынақ нұсқа']]}],
+done:[{},{},{}],
+students:[['Айдана С.','Нөлден бастап SMM'],['Нұрлан Қ.','Математика ҰБТ'],['Мадина Е.','Ағылшын тілі: A2'],['Ерлан Т.','Нөлден бастап SMM']]};
+var qz={q:'Бұл платформада бейнені қорғау үшін не қолданылады?',a:['Бейне үстінде оқушының аты көрінеді','Бейне ешкімге көрінбейді','Бейне автоматты өшеді'],ok:0};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function pct(i){var c=state.courses[i],n=Object.keys(state.done[i]).length;return Math.round(n/c.l.length*100)}
+function go(v){state.view=v;state.playing=false;state.quiz=null;try{location.hash=v}catch(e){}render();window.scrollTo(0,0)}
+function topBar(){return '<header class="top"><div class="logo">Білім<i>Академия</i></div><nav aria-label="Бөлімдер"><button data-go="cabinet" aria-current="'+(state.view!=='admin')+'">Кабинет</button><button data-go="admin" aria-current="'+(state.view==='admin')+'">Админ</button></nav></header>'}
+function login(){return '<section class="login"><div><h1>Курсыңыз үшін өз платформаңыз</h1><p>Оқушыларыңыз жеке логинмен кіріп, сабақтарды өз қарқынымен көреді. Бәрі өз атыңызбен, өз дизайныңызбен.</p><div class="feat"><span>Айлық абонемент жоқ</span><span>Шектеусіз оқушы</span><span>Бейне қорғалған</span><span>Әдемі дизайн</span></div></div><div class="card in"><h2>Кіру</h2><label>Email<input id="em" type="email" value="oqushy@mail.kz"></label><label>Құпиясөз<input id="pw" type="password" value="12345678"></label><button class="btn" data-act="login">Кіру</button><small>Демода кез келген деректермен кіруге болады.</small></div></section>'}
+function cabinet(){var h=topBar()+'<h1>Сәлем, '+esc(state.user)+'</h1><p>Курстарыңыз. Біреуін таңдап, сабақты бастаңыз.</p><div class="grid">';
+state.courses.forEach(function(c,i){var p=pct(i);h+='<button class="card course" data-course="'+i+'"><div class="cover" style="background:'+colors[i]+'">'+esc(c.tc)+'</div><div class="cbody"><b>'+esc(c.t)+'</b><div class="bar"><i style="width:'+p+'%"></i></div><small>'+p+'% өтілді, '+c.l.length+' сабақ</small></div></button>'});
+return h+'</div><div class="cta card"><h2>Осындай платформа керек пе?</h2><p>Сіздің курсыңызға арнап жасап беремін: логотип, түс, домен өзіңізге сай.</p><a class="btn" style="display:inline-block;text-decoration:none" href="#cabinet" data-act="contact">Жазыңыз: @сіздің_аккаунт</a></div>'}
+function lesson(){var c=state.courses[state.cid],l=c.l[state.lid],d=state.done[state.cid],h=topBar()+'<button class="back" data-go="cabinet">Курстарға оралу</button><h2>'+esc(c.t)+'</h2><div class="lesson"><div><div class="player'+(state.playing?' playing':'')+'">'+(state.playing?'':'<button class="play" data-act="play" aria-label="Бейнені қосу">&#9654;</button>')+'<span class="wm">'+esc(state.user)+' · oqushy@mail.kz</span><div class="pbar"></div></div><h2 style="margin-top:14px">'+(state.lid+1)+'. '+esc(l[0])+'</h2><p>'+esc(l[1])+'</p><div class="card"><b>Мини-тест</b><p style="margin:6px 0">'+qz.q+'</p><div class="q">';
+qz.a.forEach(function(a,i){var cls=state.quiz===null?'':(i===qz.ok?'good':(state.quiz===i?'bad':''));h+='<button class="'+cls+'" data-quiz="'+i+'">'+esc(a)+'</button>'});
+h+='</div></div><div class="row"><button class="btn ok" data-act="done">'+(d[state.lid]?'Өтілді, қайта белгілеу':'Сабақты өтілді деп белгілеу')+'</button></div></div><div class="list">';
+c.l.forEach(function(x,i){h+='<button class="item'+(d[i]?' done':'')+'" data-lesson="'+i+'" aria-current="'+(i===state.lid)+'"><span class="dot">'+(d[i]?'&#10003;':'')+'</span><span>'+esc(x[0])+'</span></button>'});
+return h+'</div></div>'}
+function admin(){var n=state.students.length,h=topBar()+'<h1>Админ панель</h1><div class="stats"><div class="card"><b>'+n+'</b><small>оқушы</small></div><div class="card"><b>'+state.courses.length+'</b><small>курс</small></div><div class="card"><b>0 ₸</b><small>айлық абонемент</small></div></div><div class="card"><h2>Оқушылар</h2><div class="scroll"><table><tr><th>Аты</th><th>Курс</th></tr>';
+state.students.forEach(function(s){h+='<tr><td>'+esc(s[0])+'</td><td>'+esc(s[1])+'</td></tr>'});
+h+='</table></div><div class="row"><input id="ns" placeholder="Оқушы аты" aria-label="Оқушы аты"><button class="btn" data-act="addst">Оқушы қосу</button></div></div><div class="card" style="margin-top:14px"><h2>Жаңа курс</h2><div class="row" style="margin-top:0"><input id="nc" placeholder="Курс атауы" aria-label="Курс атауы"><button class="btn ghost" data-act="addc">Курс қосу</button></div></div>';return h}
+function render(){var v=state.view,a=document.getElementById('app');a.innerHTML=!state.user||v==='login'?login():v==='cabinet'?cabinet():v==='lesson'?lesson():admin()}
+document.addEventListener('click',function(e){var t=e.target.closest('[data-go],[data-act],[data-course],[data-lesson],[data-quiz]');if(!t)return;var d=t.dataset;
+if(d.go){go(d.go)}
+else if(d.course!==undefined){state.cid=+d.course;state.lid=0;go('lesson')}
+else if(d.lesson!==undefined){state.lid=+d.lesson;state.playing=false;state.quiz=null;render()}
+else if(d.quiz!==undefined){state.quiz=+d.quiz;render()}
+else if(d.act==='login'){var m=document.getElementById('em').value||'oqushy';state.user=m.split('@')[0].charAt(0).toUpperCase()+m.split('@')[0].slice(1);go('cabinet')}
+else if(d.act==='play'){state.playing=true;render()}
+else if(d.act==='done'){var o=state.done[state.cid];if(o[state.lid])delete o[state.lid];else o[state.lid]=1;render()}
+else if(d.act==='addst'){var i=document.getElementById('ns'),v=i.value.trim();if(v){state.students.push([v,state.courses[0].t]);render()}}
+else if(d.act==='addc'){var c=document.getElementById('nc'),w=c.value.trim();if(w){state.courses.push({t:w,tc:(state.courses.length+1)+'-курс',l:[['Бірінші сабақ','Сипаттама']]});state.done.push({});colors.push('#7a4bd6');render()}}
+else if(d.act==='contact'){e.preventDefault()}});
+render();
+</script>
+</body>
+</html>
