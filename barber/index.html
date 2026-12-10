@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BATYR Barbershop — онлайн-жазылу</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0d;--card:#151518;--line:rgba(255,255,255,.08);--ink:#f4f4f5;--muted:#a1a1aa;--red:#ff3b30;--gold:#f5c542;--r:18px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1100px,90%);margin:0 auto}
+.demo{background:var(--gold);color:#111;text-align:center;font-size:12px;font-weight:700;padding:7px 10px}
+.demo a{text-decoration:underline}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font-weight:900;font-size:22px;letter-spacing:3px}
+.logo span{color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--red);color:#fff;font:800 15px 'Montserrat';padding:15px 26px;border-radius:12px;border:0;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px -10px var(--red)}
+.btn.sm{padding:10px 18px;font-size:13px}
+.hero{position:relative;padding:60px 0 90px;overflow:hidden}
+.pole{position:absolute;right:6%;top:30px;width:70px;height:340px;border-radius:40px;background:repeating-linear-gradient(-45deg,#ff3b30 0 22px,#fff 22px 44px,#1d4ed8 44px 66px,#fff 66px 88px);background-size:100% 176px;animation:spin 3s linear infinite;box-shadow:0 0 0 10px #1c1c20,0 30px 80px rgba(255,59,48,.3)}
+@keyframes spin{to{background-position:0 176px}}
+h1{font-size:clamp(42px,7vw,86px);line-height:.98;font-weight:900;letter-spacing:-1px;max-width:760px;margin-bottom:22px}
+h1 em{font-style:normal;color:var(--red)}
+.lead{color:var(--muted);font-size:18px;max-width:520px;margin-bottom:32px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+.chips span{border:1px solid var(--line);padding:8px 14px;border-radius:30px;font-size:13px;font-weight:700;color:#d4d4d8}
+section{padding:80px 0}
+h2{font-size:clamp(30px,4vw,46px);font-weight:900;margin-bottom:10px}
+.sub{color:var(--muted);margin-bottom:34px}
+.prices{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.price{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.price b{font-size:17px}
+.price small{display:block;color:var(--muted);font-size:13px;font-weight:500}
+.price span{font-weight:900;color:var(--gold);white-space:nowrap}
+.masters{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.m{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.ava{height:200px;display:grid;place-items:center;font-size:72px;font-weight:900}
+.m div.t{padding:18px 20px}
+.m h3{font-size:18px}
+.m p{color:var(--muted);font-size:13px}
+
+.book{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.step{margin-bottom:22px}
+.step label{display:block;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{background:#1f1f24;border:1.5px solid transparent;color:var(--ink);font:700 13px 'Montserrat';padding:10px 14px;border-radius:10px;cursor:pointer}
+.opt.on{border-color:var(--red);background:rgba(255,59,48,.12)}
+.opt:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+input{width:100%;background:#1f1f24;border:1.5px solid transparent;color:var(--ink);font:600 16px 'Montserrat';padding:13px 14px;border-radius:10px}
+input:focus{outline:none;border-color:var(--red)}
+.summary{background:#0f0f12;border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.summary h3{font-size:20px;margin-bottom:6px}
+.srow{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);border-bottom:1px dashed var(--line);padding-bottom:10px}
+.srow b{color:var(--ink)}
+.summary .btn{margin-top:auto}
+.err{color:var(--red);font-size:13px;min-height:18px}
+.contacts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.contacts div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.contacts b{display:block;margin-bottom:4px}
+.contacts span{color:var(--muted);font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 0 40px}
+@media(max-width:860px){.book{grid-template-columns:1fr;padding:22px}.masters,.contacts{grid-template-columns:1fr 1fr}.prices{grid-template-columns:1fr}.pole{opacity:.25;right:-10px}}
+@media(max-width:600px){.pole{display:none}}
+@media(max-width:540px){.masters,.contacts{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="demo">Бұл — демо-сайт. Жасаған: <a href="../">Almas.Web</a></div>
+<div class="wrap">
+  <nav><div class="logo">BATYR<span>.</span></div><a class="btn sm" href="#book">Жазылу</a></nav>
+</div>
+<header class="hero">
+  <div class="pole" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1>Шаш қию — <em>30 секундта</em> жазылу</h1>
+    <p class="lead">Қоңырау шалудың қажеті жоқ. Шеберді, қызметті және уақытты таңдаңыз — жазылу WhatsApp-қа бірден келеді.</p>
+    <a class="btn" href="#book">Онлайн жазылу →</a>
+    <div class="chips"><span>Алматы, Сайран</span><span>10:00–21:00</span><span>Kaspi QR</span><span>Тегін кофе</span></div>
+  </div>
+</header>
+
+<section id="prices">
+  <div class="wrap">
+    <h2>Бағалар</h2>
+    <p class="sub">Барлық қызметке жуу мен сәндеу кіреді.</p>
+    <div class="prices" id="priceList"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Шеберлер</h2>
+    <p class="sub">Әрқайсысы — өз стилі бар маман.</p>
+    <div class="masters" id="masterList"></div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap">
+    <h2>Онлайн жазылу</h2>
+    <p class="sub">Бос уақытты таңдаңыз. Сұр уақыттар — бос емес (демо).</p>
+    <div class="book">
+      <div>
+        <div class="step"><label>1. Қызмет</label><div class="opts" id="oService"></div></div>
+        <div class="step"><label>2. Шебер</label><div class="opts" id="oMaster"></div></div>
+        <div class="step"><label>3. Күн</label><div class="opts" id="oDay"></div></div>
+        <div class="step"><label>4. Уақыт</label><div class="opts" id="oTime"></div></div>
+        <div class="step"><label for="name">5. Атыңыз</label><input id="name" placeholder="Мысалы: Ерлан" autocomplete="given-name"></div>
+      </div>
+      <div class="summary">
+        <h3>Сіздің жазылуыңыз</h3>
+        <div class="srow">Қызмет <b id="sS">—</b></div>
+        <div class="srow">Шебер <b id="sM">—</b></div>
+        <div class="srow">Күні <b id="sD">—</b></div>
+        <div class="srow">Уақыты <b id="sT">—</b></div>
+        <div class="srow">Бағасы <b id="sP">—</b></div>
+        <p class="err" id="err"></p>
+        <button class="btn" id="confirm">WhatsApp арқылы растау</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap contacts">
+    <div><b>Мекенжай</b><span>Алматы, Сайран көлінің маңы (демо)</span></div>
+    <div><b>Жұмыс уақыты</b><span>Күн сайын 10:00–21:00</span></div>
+    <div><b>Төлем</b><span>Kaspi QR, қолма-қол</span></div>
+  </div>
+</section>
+<footer>© 2026 BATYR Barbershop · Демо-сайт, <a href="../" style="color:var(--gold)">Almas.Web</a> жасаған</footer>
+
+<script>
+{
+const PHONE='77712384507';
+const SERVICES=[['Ерлер шаш қиюы','45 мин',5000],['Шаш + сақал','1 сағ',7500],['Сақал түзету','30 мин',3000],['Бала шаш қиюы','12 жасқа дейін',3500],['Fade қию','50 мин',6000],['Камуфляж (ағарған шаш)','30 мин',4000]];
+const MASTERS=[['Нұрлан','Fade пен классика, 6 жыл','#ff3b30'],['Дәулет','Сақал маманы, 4 жыл','#f5c542'],['Арман','Креатив қиюлар, 3 жыл','#3b82f6']];
+const TIMES=['10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toLocaleString('ru-RU').replace(/,/g,' ')+' ₸';
+const DOW=['Жс','Дс','Сс','Ср','Бс','Жм','Сб'];
+const days=[];{const d=new Date();for(let i=0;i<6;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);days.push({label:(i===0?'Бүгін':i===1?'Ертең':DOW[x.getDay()])+' '+x.getDate()+'.'+String(x.getMonth()+1).padStart(2,'0'),seed:x.getDate()});}}
+const st={s:null,m:null,d:0,t:null};
+function busy(t,i){return ((st.m??0)*7+days[st.d].seed*3+i*5)%4===0}
+$('priceList').innerHTML=SERVICES.map(([n,t,p])=>`<div class="price"><b>${esc(n)}<small>${esc(t)}</small></b><span>${fmt(p)}</span></div>`).join('');
+$('masterList').innerHTML=MASTERS.map(([n,d,c])=>`<div class="m"><div class="ava" style="background:radial-gradient(circle at 50% 35%,${c}55,#151518 70%)">${esc(n[0])}</div><div class="t"><h3>${esc(n)}</h3><p>${esc(d)}</p></div></div>`).join('');
+function opts(el,items,sel,key){el.innerHTML=items.map((x,i)=>`<button class="opt ${sel===i?'on':''}" data-k="${key}" data-i="${i}" ${key==='t'&&busy(x,i)?'disabled':''}>${esc(x)}</button>`).join('');}
+function render(){
+  opts($('oService'),SERVICES.map(x=>x[0]),st.s,'s');
+  opts($('oMaster'),MASTERS.map(x=>x[0]),st.m,'m');
+  opts($('oDay'),days.map(x=>x.label),st.d,'d');
+  opts($('oTime'),TIMES,st.t,'t');
+  $('sS').textContent=st.s==null?'—':SERVICES[st.s][0];
+  $('sM').textContent=st.m==null?'—':MASTERS[st.m][0];
+  $('sD').textContent=days[st.d].label;
+  $('sT').textContent=st.t==null?'—':TIMES[st.t];
+  $('sP').textContent=st.s==null?'—':fmt(SERVICES[st.s][2]);
+}
+document.querySelector('.book').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const k=b.dataset.k;st[k]=+b.dataset.i;if(k!=='t'&&st.t!=null&&busy(TIMES[st.t],st.t))st.t=null;$('err').textContent='';render();});
+$('confirm').onclick=()=>{
+  const name=$('name').value.trim();
+  if(st.s==null||st.m==null||st.t==null||!name){$('err').textContent='Қызметті, шеберді, уақытты таңдап, атыңызды жазыңыз.';return;}
+  const text=`Сәлеметсіз бе! BATYR-ға жазылу (демо):\nАты: ${name}\nҚызмет: ${SERVICES[st.s][0]}\nШебер: ${MASTERS[st.m][0]}\nКүні: ${days[st.d].label}, ${TIMES[st.t]}`;
+  window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(text),'_blank','noopener');
+};
+render();
+}
+</script>
+</body>
+</html>
